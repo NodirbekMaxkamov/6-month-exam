@@ -1,0 +1,32 @@
+import type { Request, Response } from "express";
+import { User } from "../models/User.model.js";
+
+export const createUser = async (req: Request, res: Response) => {
+  const user = await User.create(req.body);
+  res.json(user);
+};
+
+export const getUsers = async (_: Request, res: Response) => {
+  const users = await User.findAll();
+  res.json(users);
+};
+
+export const getUser = async (req: Request, res: Response) => {
+  const user = await User.findByPk(req.params.id);
+  if (!user) return res.status(404).json({ message: "User not found" });
+  res.json(user);
+};
+
+export const updateUser = async (req: Request, res: Response) => {
+  const user = await User.findByPk(req.params.id);
+  if (!user) return res.status(404).json({ message: "User not found" });
+  await user.update(req.body);
+  res.json(user);
+};
+
+export const deleteUser = async (req: Request, res: Response) => {
+  const user = await User.findByPk(req.params.id);
+  if (!user) return res.status(404).json({ message: "User not found" });
+  await user.destroy();
+  res.json({ message: "User deleted" });
+};
